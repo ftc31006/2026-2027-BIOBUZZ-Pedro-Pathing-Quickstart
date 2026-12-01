@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.pedro.FlywheelPID;
 public class ks_Tuner extends OpMode {
 
     FlywheelPID flywheel = new FlywheelPID();
-    public static double ks = 0;
+    public static double ks = 0.05;
 
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementsIdx = 4;

@@ -11,7 +11,7 @@ public class FlywheelPID {
 
    private double encoderCPM = 28;
 
-   private double kv = .000192, ks = .05, kp;
+   private double kv = .000188, ks = .05, kp = .001827;
 
    public void init(HardwareMap hwMap, String cannonName) {
       Cannon = hwMap.get(DcMotorEx.class, cannonName);
@@ -19,8 +19,21 @@ public class FlywheelPID {
       Cannon.setDirection(DcMotorSimple.Direction.REVERSE);
    }
 
+   public double getVelocity(){
+      return Cannon.getVelocity();
+   }
    public void setMotorPower(double power) {
       Cannon.setPower(power);
+   }
+
+   public void setMotorRPM(double targetRPM){
+      //call this every time
+      double error = targetRPM - getRPM();
+      double ff = (kv * targetRPM) + ks;
+      double fb = error * kp;
+      double power = ff + fb;
+
+      setMotorPower(power);
    }
 
    public double getTicksPerSec(){

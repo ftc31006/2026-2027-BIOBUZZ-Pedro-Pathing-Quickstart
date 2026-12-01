@@ -8,9 +8,9 @@ import org.firstinspires.ftc.teamcode.pedro.FlywheelPID;
 @TeleOp
 public class kp_Tuner extends OpMode {
     FlywheelPID flywheel = new FlywheelPID();
-    public static double kv = 0.01;
+    public static double kv = .000188;
     public double ks = .05;
-    public double kp = 0.0;
+    public double kp = 0.001827;
     public double goalRPM = RampageConstants.PollenCannonVelocity;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementsIdx = 2;
