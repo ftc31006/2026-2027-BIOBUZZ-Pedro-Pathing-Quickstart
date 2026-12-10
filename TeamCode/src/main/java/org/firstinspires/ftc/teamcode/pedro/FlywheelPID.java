@@ -26,7 +26,7 @@ public class FlywheelPID {
       Cannon.setPower(power);
    }
 
-   public void setMotorRPM(double targetRPM){
+   public double setMotorRPM(double targetRPM){
       //call this every time
       double error = targetRPM - getRPM();
       double ff = (kv * targetRPM) + ks;
@@ -34,6 +34,7 @@ public class FlywheelPID {
       double power = ff + fb;
 
       setMotorPower(power);
+      return power;
    }
 
    public double getTicksPerSec(){

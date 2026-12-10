@@ -71,7 +71,7 @@ public class TeleopBlue extends OpMode {
     DcMotorEx intake;
     NormalizedColorSensor colorSensor;
     FlywheelPID Pollen_Cannon;
-    DcMotorEx Nectar_Cannon;
+    FlywheelPID Nectar_Cannon;
     ServoImplEx Pollen_Kicker;
     ServoImplEx Pollen_Gate;
     ServoImplEx Nectar_Kicker;
@@ -98,7 +98,8 @@ public class TeleopBlue extends OpMode {
         backRightDrive = getMotor("back_right_drive", DcMotor.Direction.FORWARD, DcMotor.RunMode.RUN_WITHOUT_ENCODER, DcMotor.ZeroPowerBehavior.BRAKE);
 
         intake = getMotor("intake", DcMotor.Direction.REVERSE, DcMotor.RunMode.RUN_USING_ENCODER, DcMotor.ZeroPowerBehavior.FLOAT);
-        Nectar_Cannon = getMotor("Nectar_Cannon", DcMotor.Direction.REVERSE, DcMotor.RunMode.RUN_USING_ENCODER, DcMotor.ZeroPowerBehavior.FLOAT);
+        Nectar_Cannon = new FlywheelPID();
+        Nectar_Cannon.init(hardwareMap, "Nectar_Cannon");
         Pollen_Cannon = new FlywheelPID();
         Pollen_Cannon.init(hardwareMap, "Pollen_Cannon");
         colorSensor = hardwareMap.get(NormalizedColorSensor.class, "Rev_Color_Sensor");
@@ -279,8 +280,6 @@ public class TeleopBlue extends OpMode {
         backRightDrive.setPower( (backRightPower / maxPower));
         intake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
                 new PIDFCoefficients(1.2, 0.12, 0, 11.8));
-        Nectar_Cannon.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
-                new PIDFCoefficients(1.2, 0.12, 0, 11.8));
 
 
         double intakeTarget = 0.7 * 2780 * gamepad2.left_stick_y;   // ~70% of max, about 1,950 ticks/sec
@@ -288,21 +287,12 @@ public class TeleopBlue extends OpMode {
         telemetry.addData("Intake target", intakeTarget);
         telemetry.addData("Intake actual", intake.getVelocity());
 
-        Nectar_Cannon.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
-
-                new PIDFCoefficients(1, 0.12, 0, 11.8));
-
-        double Ncannon = getCannonTicksPerSecond(RampageConstants.NectarCannonVelocity);
-        Nectar_Cannon.setVelocity(Ncannon);
-        telemetry.addData("Nectar_Cannon target", Ncannon);
-        telemetry.addData("N actual", Nectar_Cannon.getVelocity());
-        Nectar_Cannon.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
-
-                new PIDFCoefficients(1, 0.12, 0, 11.8));
-
-        Pollen_Cannon.setMotorRPM(RampageConstants.PollenCannonVelocity);
+        //Pollen_Cannon.setMotorRPM(RampageConstants.PollenCannonVelocity);
+        double power = Nectar_Cannon.setMotorRPM(1000);
         //telemetry.addData("Pollen_Cannon target", Pcannon);
         telemetry.addData("P actual", Pollen_Cannon.getVelocity());
+        telemetry.addData("N power", power);
+        telemetry.addData("N actual", Nectar_Cannon.getVelocity());
     }
 
     private double getCannonTicksPerSecond(double targetRpms) {
