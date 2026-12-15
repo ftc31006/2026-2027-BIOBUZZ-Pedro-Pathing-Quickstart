@@ -16,12 +16,12 @@ import org.firstinspires.ftc.teamcode.pedro.FlywheelPID;
 
 @TeleOp(name = "What's Wrong?", group = "Robot")
 public class WhatsWrong extends OpMode {
-    FlywheelPID Nectar_Cannon;
+    FlywheelPID Pollen_Cannon;
 
     @Override
     public void init() {
-        Nectar_Cannon = new FlywheelPID();
-        Nectar_Cannon.init(hardwareMap, "Nectar_Cannon");
+        Pollen_Cannon = new FlywheelPID();
+        Pollen_Cannon.init(hardwareMap, "Pollen_Cannon");
     }
 
     @Override
@@ -30,8 +30,11 @@ public class WhatsWrong extends OpMode {
 
     @Override
     public void loop() {
-        double power = Nectar_Cannon.setMotorRPM(5100);
-        telemetry.addData("N power", power);
-        telemetry.addData("N actual", Nectar_Cannon.getVelocity());
+
+        double power = Pollen_Cannon.setMotorRPM(400);
+        telemetry.addData("P power", power);
+        telemetry.addData("P actual", Pollen_Cannon.getVelocity());
+
     }
 }
+// push and set blue

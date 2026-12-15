@@ -288,7 +288,7 @@ public class TeleopBlue extends OpMode {
         telemetry.addData("Intake actual", intake.getVelocity());
 
         //Pollen_Cannon.setMotorRPM(RampageConstants.PollenCannonVelocity);
-        double power = Nectar_Cannon.setMotorRPM(1000);
+        double power = Nectar_Cannon.setMotorRPM(5000);
         //telemetry.addData("Pollen_Cannon target", Pcannon);
         telemetry.addData("P actual", Pollen_Cannon.getVelocity());
         telemetry.addData("N power", power);
