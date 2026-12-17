@@ -11,7 +11,7 @@ public class FlywheelPID {
 
    private double encoderCPM = 28;
 
-   private double kv = .000188, ks = .05, kp = .001827;
+   private double kv = .000166, ks = .044, kp = 0.000803;
 
    public void init(HardwareMap hwMap, String cannonName) {
       Cannon = hwMap.get(DcMotorEx.class, cannonName);
