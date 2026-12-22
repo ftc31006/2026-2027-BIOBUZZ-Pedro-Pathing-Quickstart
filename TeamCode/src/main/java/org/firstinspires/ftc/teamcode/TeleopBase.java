@@ -122,7 +122,7 @@ public abstract class TeleopBase extends OpMode {
     @Override
     public void start() {
         Pollen_Kicker.setPosition(RampageConstants.PollenKickerOpenPosition);
-        Pollen_Gate.setPosition(RampageConstants.PollenGateOpenPosition);
+        Pollen_Gate.setPosition(RampageConstants.PollenGateClosedPosition);
         Nectar_Kicker.setPosition(RampageConstants.NectarKickerOpenPosition);
         Nectar_Gate.setPosition(RampageConstants.NectarGateClosedPosition);
     }
@@ -179,13 +179,13 @@ public abstract class TeleopBase extends OpMode {
 
         if (shouldOpenNectarGate(hsvValues)) {
             Nectar_Gate.setPosition(RampageConstants.NectarGateOpenPosition);
-            //Pollen_Gate.setPosition(pollen_Gate_Closed);
+            Pollen_Gate.setPosition(RampageConstants.PollenGateClosedPosition);
 
             Nectar_Gate_Timer.reset();
         }
         else if (Nectar_Gate_Timer.milliseconds() > 70 || (hsvValues[0] >= 90 && hsvValues[0] <= 100)) {
             Nectar_Gate.setPosition(RampageConstants.NectarGateClosedPosition);
-            //Pollen_Gate.setPosition(pollen_Gate_Open);
+            Pollen_Gate.setPosition(RampageConstants.PollenGateOpenPosition);
         }
 
         telemetry.addData("leftbumper", gamepad1.left_bumper);
@@ -232,7 +232,7 @@ public abstract class TeleopBase extends OpMode {
         telemetry.addData("Intake actual", intake.getVelocity());
 
         Pollen_Cannon.setMotorRPM(RampageConstants.PollenCannonVelocity);
-        //Nectar_Cannon.setMotorRPM(RampageConstants.NectarCannonVelocity);
+        Nectar_Cannon.setMotorRPM(RampageConstants.NectarCannonVelocity);
         telemetry.addData("P power", RampageConstants.PollenCannonVelocity);
         telemetry.addData("P actual", Pollen_Cannon.getVelocity());
         telemetry.addData("N power", RampageConstants.NectarCannonVelocity);

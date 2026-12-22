@@ -4,8 +4,8 @@ public class RampageConstants {
     public static final double PollenCannonVelocity = 4030;
     public static final double NectarCannonVelocity = 4995;
 
-    public static final double PollenGateOpenPosition = 0.5;
-    public static final double PollenGateClosedPosition = 0.25;
+    public static final double PollenGateOpenPosition = 0.47;
+    public static final double PollenGateClosedPosition = 0.3;
 
     public static final double NectarGateOpenPosition = 0.5;
     public static final double NectarGateClosedPosition = 0.7;
