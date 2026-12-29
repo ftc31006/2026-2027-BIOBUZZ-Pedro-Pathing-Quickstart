@@ -21,7 +21,7 @@ public class WhatsWrong extends OpMode {
     @Override
     public void init() {
         Pollen_Cannon = new FlywheelPID();
-        Pollen_Cannon.init(hardwareMap, "Pollen_Cannon");
+        Pollen_Cannon.init(hardwareMap, "Pollen_Cannon",0.000166, 0.044, 0.000803);
     }
 
     @Override

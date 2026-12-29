@@ -16,7 +16,7 @@ public class kv_Tuner extends OpMode {
     int incrementsIdx = 4;
     @Override
     public void init(){
-        flywheel.init(hardwareMap, "Pollen_Cannon");
+        flywheel.init(hardwareMap, "Pollen_Cannon",0.000166, 0.044, 0.000803);
     }
 
     @Override

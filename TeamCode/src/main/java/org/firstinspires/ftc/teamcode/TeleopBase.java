@@ -98,9 +98,9 @@ public abstract class TeleopBase extends OpMode {
 
         intake = getMotor("intake", DcMotor.Direction.REVERSE, DcMotor.RunMode.RUN_USING_ENCODER, DcMotor.ZeroPowerBehavior.FLOAT);
         Nectar_Cannon = new FlywheelPID();
-        Nectar_Cannon.init(hardwareMap, "Nectar_Cannon");
+        Nectar_Cannon.init(hardwareMap, "Nectar_Cannon", 0, 0, 0);
         Pollen_Cannon = new FlywheelPID();
-        Pollen_Cannon.init(hardwareMap, "Pollen_Cannon");
+        Pollen_Cannon.init(hardwareMap, "Pollen_Cannon", 0.000166, 0.044, 0.000803);
         colorSensor = hardwareMap.get(NormalizedColorSensor.class, "Rev_Color_Sensor");
         colorSensor.setGain(2);
 

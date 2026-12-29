@@ -11,12 +11,15 @@ public class FlywheelPID {
 
    private double encoderCPM = 28;
 
-   private double kv = .000166, ks = .044, kp = 0.000803;
+   private double kv, ks , kp;
 
-   public void init(HardwareMap hwMap, String cannonName) {
+   public void init(HardwareMap hwMap, String cannonName, double kv, double ks, double kp ) {
       Cannon = hwMap.get(DcMotorEx.class, cannonName);
       Cannon.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
       Cannon.setDirection(DcMotorSimple.Direction.REVERSE);
+      this.kv = kv;
+      this.ks = ks;
+      this.kp = kp;
    }
 
    public double getVelocity(){
