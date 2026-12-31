@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 public class RampageConstants {
-    public static final double PollenCannonVelocity = 4030;
+    public static final double PollenCannonVelocity = 4070;
     public static final double NectarCannonVelocity = 4995;
 
     public static final double PollenGateOpenPosition = 0.47;

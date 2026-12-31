@@ -9,13 +9,13 @@ import org.firstinspires.ftc.teamcode.pedro.FlywheelPID;
 public class ks_Tuner extends OpMode {
 
     FlywheelPID flywheel = new FlywheelPID();
-    public static double ks = 0.05;
+    public static double ks = 0.0;
 
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementsIdx = 4;
     @Override
     public void init(){
-        flywheel.init(hardwareMap, "Pollen_Cannon",0.000166, 0.044, 0.000803);
+        flywheel.init(hardwareMap, "Nectar_Cannon",0.0, 0.0, 0.0);
     }
 
     @Override

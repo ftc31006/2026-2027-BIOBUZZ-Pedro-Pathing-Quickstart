@@ -234,9 +234,9 @@ public abstract class TeleopBase extends OpMode {
         Pollen_Cannon.setMotorRPM(RampageConstants.PollenCannonVelocity);
         Nectar_Cannon.setMotorRPM(RampageConstants.NectarCannonVelocity);
         telemetry.addData("P power", RampageConstants.PollenCannonVelocity);
-        telemetry.addData("P actual", Pollen_Cannon.getVelocity());
+        telemetry.addData("P actual", Pollen_Cannon.getRPM());
         telemetry.addData("N power", RampageConstants.NectarCannonVelocity);
-        telemetry.addData("N actual", Nectar_Cannon.getVelocity());
+        telemetry.addData("N actual", Nectar_Cannon.getRPM());
     }
 
     private DcMotorEx getMotor(String name, DcMotor.Direction direction, DcMotor.RunMode mode, DcMotor.ZeroPowerBehavior zeroPowerBehavior) {
